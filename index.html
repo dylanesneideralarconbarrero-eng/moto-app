@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0b1c3a">
+    <meta name="description" content="App para gestión de motocicleta: inspección, SOAT, combustible y aceite">
+    <title>Mi Moto App</title>
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" href="icon.svg" sizes="192x192">
+    <link rel="apple-touch-icon" href="icon.svg">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>Mi Moto App</h1>
+        <p>Gestión completa para tu motocicleta</p>
+    </header>
+    <nav>
+        <button class="tab-button active" onclick="openTab('inspeccion')">Inspección Técnica</button>
+        <button class="tab-button" onclick="openTab('soat')">SOAT</button>
+        <button class="tab-button" onclick="openTab('combustible')">Combustible</button>
+        <button class="tab-button" onclick="openTab('aceite')">Aceite</button>
+    </nav>
+    <main>
+        <div id="inspeccion" class="tab-content active">
+            <section>
+                <h2>Inspección Técnica (Tecnomecánica)</h2>
+                <form id="inspeccion-form">
+                    <label for="inspeccion-date">Fecha de última inspección:</label>
+                    <input type="date" id="inspeccion-date" required>
+                    <label for="inspeccion-interval">Intervalo en meses:</label>
+                    <input type="number" id="inspeccion-interval" value="12" required>
+                    <button type="submit">Guardar</button>
+                </form>
+                <div id="inspeccion-status"></div>
+                <button class="danger-btn" id="clear-inspeccion">Borrar datos de inspección</button>
+
+                <h3>Notas de inspección</h3>
+                <form id="inspeccion-note-form">
+                    <input type="text" id="inspeccion-note-input" placeholder="Nueva nota..." required>
+                    <button type="submit">Agregar nota</button>
+                </form>
+                <ul id="inspeccion-notes"></ul>
+            </section>
+        </div>
+        <div id="soat" class="tab-content">
+            <section>
+                <h2>Seguro SOAT</h2>
+                <form id="soat-form">
+                    <label for="soat-expiry">Fecha de vencimiento:</label>
+                    <input type="date" id="soat-expiry" required>
+                    <button type="submit">Guardar</button>
+                </form>
+                <div id="soat-status"></div>
+                <button class="danger-btn" id="clear-soat">Borrar datos de SOAT</button>
+
+                <h3>Notas de SOAT</h3>
+                <form id="soat-note-form">
+                    <input type="text" id="soat-note-input" placeholder="Nueva nota..." required>
+                    <button type="submit">Agregar nota</button>
+                </form>
+                <ul id="soat-notes"></ul>
+            </section>
+        </div>
+        <div id="combustible" class="tab-content">
+            <section>
+                <h2>Consumo de Combustible</h2>
+                <form id="fuel-form">
+                    <label for="trip-distance">Distancia del recorrido (km):</label>
+                    <input type="number" id="trip-distance" step="0.1" required>
+                    <label for="fuel-used">Combustible usado (L):</label>
+                    <input type="number" id="fuel-used" step="0.1" required>
+                    <label for="fuel-price">Precio por litro (€):</label>
+                    <input type="number" id="fuel-price" step="0.01" required>
+                    <button type="submit">Calcular Consumo</button>
+                </form>
+                <div id="fuel-result"></div>
+                <button class="danger-btn" id="clear-fuel">Borrar datos de combustible</button>
+                <div id="fuel-history">
+                    <h3>Historial de Consumos</h3>
+                    <ul id="fuel-list"></ul>
+                </div>
+
+                <h3>Notas de combustible</h3>
+                <form id="fuel-note-form">
+                    <input type="text" id="fuel-note-input" placeholder="Nueva nota..." required>
+                    <button type="submit">Agregar nota</button>
+                </form>
+                <ul id="fuel-notes"></ul>
+            </section>
+        </div>
+        <div id="aceite" class="tab-content">
+            <section>
+                <h2>Cambio de Aceite</h2>
+                <form id="oil-form">
+                    <label for="last-oil-change">hace cuanto lo cambio:</label>
+                    <input type="number" id="last-oil-change" required>
+                    <label for="current-km">dia de cambio:</label>
+                    <input type="number" id="current-km" required>
+                    <label for="oil-interval">tienes que cambiarlo  (km):</label>
+                    <input type="number" id="oil-interval" value="5000" required>
+                    <button type="submit">Verificar</button>
+                </form>
+                <div id="oil-status"></div>
+                <button class="danger-btn" id="clear-oil">Borrar datos de aceite</button>
+
+                <h3>Notas de aceite</h3>
+                <form id="oil-note-form">
+                    <input type="text" id="oil-note-input" placeholder="Nueva nota..." required>
+                    <button type="submit">Agregar nota</button>
+                </form>
+                <ul id="oil-notes"></ul>
+            </section>
+        </div>
+    </main>
+
+    <!-- Modal emergente -->
+    <div id="app-modal" class="modal">
+        <div class="modal-content">
+            <span id="modal-close" class="modal-close">&times;</span>
+            <p id="modal-text">Mensaje emergente</p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
